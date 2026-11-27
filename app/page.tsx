@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from 'next/link'
 
 const features = [
   { glyph: "◷", title: "Attendance & shifts", text: "Clock-ins, rosters and swaps in one live view. Karya flags gaps before they become overtime.", span: "md:col-span-2" },
@@ -93,9 +94,9 @@ export default function Home() {
             <a href="#ai" className="transition hover:text-white">Karya Assistant</a>
             <a href="#how" className="transition hover:text-white">How it works</a>
           </div>
-          <a  className=" cursor-pointer rounded-full bg-linear-to-r from-violet-600 to-violet-500 px-4 py-2 text-sm font-medium text-white shadow-[0_0_24px_rgba(124,58,237,0.5)] transition hover:shadow-[0_0_36px_rgba(139,92,246,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300">
+          <Link  href="/select" className=" cursor-pointer rounded-full bg-linear-to-r from-violet-600 to-violet-500 px-4 py-2 text-sm font-medium text-white shadow-[0_0_24px_rgba(124,58,237,0.5)] transition hover:shadow-[0_0_36px_rgba(139,92,246,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300">
             Get Started
-          </a>
+          </Link>
         </nav>
       </header>
 
