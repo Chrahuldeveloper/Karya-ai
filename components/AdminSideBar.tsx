@@ -148,21 +148,23 @@ export default function AdminSidebar() {
 
   return (
     <>
+      {/* Mobile menu button */}
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
         aria-label="Open navigation"
         aria-expanded={mobileOpen}
         aria-controls="admin-sidebar"
-        className="fixed left-4 top-4 z-40 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0e0f13] text-white shadow-lg transition-colors hover:bg-white/10 md:hidden"
+        className="fixed left-4 top-4 z-40 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#08080b]/90 text-white shadow-lg shadow-black/40 backdrop-blur transition duration-200 hover:border-purple-500/40 hover:bg-purple-500/10 active:scale-95 md:hidden"
       >
         <Menu className="h-5 w-5" />
       </button>
 
+      {/* Mobile overlay */}
       <div
         aria-hidden="true"
         onClick={() => setMobileOpen(false)}
-        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ease-in-out md:hidden ${
+        className={`fixed inset-0 z-40 bg-black/70 backdrop-blur-sm transition-opacity duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
           mobileOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
@@ -172,18 +174,23 @@ export default function AdminSidebar() {
       <aside
         id="admin-sidebar"
         aria-label="Admin navigation"
-        aria-hidden={undefined}
-        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-72 max-w-[85vw] shrink-0 flex-col border-r border-white/[0.07] bg-[#0e0f13] shadow-2xl shadow-black/30 transition-transform duration-300 ease-in-out md:sticky md:top-0 md:z-auto md:h-screen md:w-64 md:max-w-none md:translate-x-0 md:shadow-none ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-72 max-w-[85vw] shrink-0 flex-col border-r border-white/[0.07] bg-[#08080b] shadow-2xl shadow-purple-950/30 transition-[transform,visibility] duration-300 ease-out motion-reduce:transition-none md:sticky md:top-0 md:z-auto md:h-screen md:w-64 md:max-w-none md:translate-x-0 md:shadow-none ${
+          mobileOpen
+            ? "visible translate-x-0"
+            : "invisible -translate-x-full md:visible"
         }`}
       >
-        <div className="flex items-center gap-3 px-6 py-6">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500 text-sm font-bold text-white shadow-lg shadow-indigo-500/20">
-            N
+        {/* Glow */}
+        <div className="pointer-events-none absolute -left-20 top-0 h-56 w-56 rounded-full bg-purple-600/15 blur-3xl" />
+
+        {/* Brand */}
+        <div className="relative flex items-center gap-3 px-6 py-6">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-purple-500 to-fuchsia-500 text-sm font-bold text-white shadow-lg shadow-purple-500/30">
+            K
           </div>
 
-          <span className="text-lg font-bold tracking-[0.2em] text-white">
-            Karaya Ai
+          <span className="text-lg font-bold tracking-tight text-white">
+            Karya AI
           </span>
 
           <button
@@ -196,14 +203,16 @@ export default function AdminSidebar() {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto px-4 pb-4">
+        {/* Navigation */}
+        <nav className="relative flex-1 space-y-1 overflow-y-auto px-4 pb-4">
           <p className="mb-3 px-3 pt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500">
             Workspace
           </p>
 
-          {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
+          {NAV_ITEMS.map(({ label, href, icon: Icon }, index) => {
             const active =
               pathname === href || pathname.startsWith(`${href}/`);
+            const delay = mobileOpen ? 80 + index * 40 : 0;
 
             return (
               <Link
@@ -214,49 +223,63 @@ export default function AdminSidebar() {
                   setProfileOpen(false);
                 }}
                 aria-current={active ? "page" : undefined}
-                className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
+                style={{
+                  transition: `opacity 300ms ${delay}ms, transform 300ms ${delay}ms, background-color 200ms, color 200ms`,
+                }}
+                className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 motion-reduce:transition-none ${
+                  mobileOpen
+                    ? "max-md:translate-x-0 max-md:opacity-100"
+                    : "max-md:-translate-x-3 max-md:opacity-0"
+                } ${
                   active
-                    ? "bg-indigo-500/10 text-white"
-                    : "text-gray-400 hover:bg-white/4 hover:text-white"
+                    ? "bg-linear-to-r from-purple-600/25 to-fuchsia-500/10 text-white"
+                    : "text-gray-400 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                {active && (
-                  <span className="absolute bottom-2 left-0 top-2 w-0.75 rounded-r-full bg-indigo-400" />
-                )}
-
-                <Icon
-                  className={`h-4.5 w-4.5 shrink-0 transition-colors ${
-                    active
-                      ? "text-indigo-400"
-                      : "text-gray-500 group-hover:text-gray-300"
+                {/* Active indicator */}
+                <span
+                  className={`absolute -left-4 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-linear-to-b from-purple-400 to-fuchsia-400 transition-transform duration-300 motion-reduce:transition-none ${
+                    active ? "scale-y-100" : "scale-y-0"
                   }`}
                 />
 
-                <span className="flex-1">{label}</span>
+                <Icon
+                  className={`h-4.5 w-4.5 shrink-0 transition duration-300 group-hover:scale-110 motion-reduce:transition-none ${
+                    active
+                      ? "text-purple-300"
+                      : "text-gray-500 group-hover:text-purple-300"
+                  }`}
+                />
+
+                <span className="flex-1 truncate">{label}</span>
 
                 {label === "AI Assistant" && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 shadow-sm shadow-indigo-400/50" />
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-fuchsia-400 opacity-60 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-fuchsia-400 shadow-sm shadow-fuchsia-400/50" />
+                  </span>
                 )}
               </Link>
             );
           })}
         </nav>
 
+        {/* Profile */}
         <div
           ref={profileRef}
           className="relative mt-auto border-t border-white/[0.07] p-3"
         >
           <div
-            className={`absolute bottom-[calc(100%+8px)] left-3 right-3 z-60 origin-bottom transition-all duration-200 ease-out ${
+            className={`absolute bottom-[calc(100%+8px)] left-3 right-3 z-60 origin-bottom transition-all duration-200 ease-out motion-reduce:transition-none ${
               profileOpen
                 ? "visible translate-y-0 scale-100 opacity-100"
                 : "invisible translate-y-2 scale-[0.98] opacity-0"
             }`}
             aria-hidden={!profileOpen}
           >
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#17181f] p-2 shadow-2xl shadow-black/40">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0e0e14] p-2 shadow-2xl shadow-black/50">
               <div className="flex items-center gap-3 rounded-xl px-3 py-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-sm font-semibold text-indigo-300 ring-1 ring-indigo-400/20">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-500/15 text-sm font-semibold text-purple-200 ring-1 ring-purple-400/20">
                   {initials}
                 </div>
 
@@ -323,10 +346,10 @@ export default function AdminSidebar() {
                 : "hover:bg-white/4"
             }`}
           >
-            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500/30 to-violet-500/20 text-sm font-semibold text-indigo-200 ring-1 ring-white/8">
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-purple-500 to-fuchsia-500 text-sm font-semibold text-white shadow-lg shadow-purple-500/20">
               {initials}
 
-              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#0e0f13] bg-emerald-400" />
+              <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#08080b] bg-emerald-400" />
             </div>
 
             <div className="min-w-0 flex-1">
@@ -343,7 +366,7 @@ export default function AdminSidebar() {
             </div>
 
             <ChevronUp
-              className={`h-4 w-4 shrink-0 text-gray-500 transition-transform duration-200 ${
+              className={`h-4 w-4 shrink-0 text-gray-500 transition-transform duration-200 motion-reduce:transition-none ${
                 profileOpen ? "rotate-180" : ""
               }`}
             />
