@@ -10,6 +10,9 @@ const project = {
   start: "Aug 3, 2026",
   due: "Nov 19, 2026",
   hours: "42h 30m",
+  // Public URL from the "file" storage bucket (saved as project.imageUrl).
+  // Leave empty to hide the image.
+  imageUrl: "",
 };
 
 const tasks = [
@@ -56,10 +59,22 @@ export default function ProjectDetails() {
         Back to projects
       </Link>
 
-      <section className={`${card} relative overflow-hidden p-6`}>
-        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-purple-600/15 blur-3xl" />
+      <section className={`${card} relative overflow-hidden`}>
+        {project.imageUrl ? (
+          <div className="relative h-48 w-full overflow-hidden border-b border-white/10 bg-black/40 sm:h-64">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.imageUrl}
+              alt={`${project.name} cover`}
+              className="h-full w-full object-cover"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-[#08080b] to-transparent" />
+          </div>
+        ) : (
+          <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-purple-600/15 blur-3xl" />
+        )}
 
-        <div className="relative">
+        <div className="relative p-6">
           <div className="flex items-start justify-between gap-3">
             <h1 className="text-2xl font-bold text-white">{project.name}</h1>
             <span className="rounded-md bg-emerald-500/20 px-2 py-0.5 text-xs font-medium text-emerald-400">{project.status}</span>
