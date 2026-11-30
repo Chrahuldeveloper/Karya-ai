@@ -186,7 +186,7 @@ export default function AdminSidebar() {
         {/* Brand */}
         <div className="relative flex items-center gap-3 px-6 py-6">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-purple-500 to-fuchsia-500 text-sm font-bold text-white shadow-lg shadow-purple-500/30">
-            K
+            क
           </div>
 
           <span className="text-lg font-bold tracking-tight text-white">
